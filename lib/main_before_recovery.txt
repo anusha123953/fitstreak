@@ -1,0 +1,95 @@
+  // STREAK MILESTONE CARD
+
+  Widget streakMilestoneCard() {
+    final milestones = [
+      {'days': 3, 'title': 'Getting Started', 'icon': Icons.bolt},
+      {'days': 7, 'title': 'One Week Strong', 'icon': Icons.workspace_premium},
+      {'days': 14, 'title': 'Two Weeks Strong', 'icon': Icons.military_tech},
+      {'days': 30, 'title': 'Monthly Champion', 'icon': Icons.emoji_events},
+      {'days': 100, 'title': 'Legendary', 'icon': Icons.diamond},
+    ];
+
+    final nextMilestone = milestones.firstWhere(
+      (milestone) => currentStreak < (milestone['days'] as int),
+      orElse: () => milestones.last,
+    );
+
+    final target = nextMilestone['days'] as int;
+    final progress = (currentStreak / target).clamp(0.0, 1.0);
+
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [
+            Color(0xFF6C4AB6),
+            Color(0xFF9B72CF),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            '🏆 STREAK MILESTONES',
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            currentStreak >= 100
+                ? 'You are a Streak Legend!'
+                : '$currentStreak / $target days to ${nextMilestone['title']}',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+            ),
+          ),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: LinearProgressIndicator(
+              value: currentStreak >= 100 ? 1 : progress,
+              minHeight: 10,
+              backgroundColor: Colors.white24,
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: milestones.map((milestone) {
+              final unlocked =
+                  currentStreak >= (milestone['days'] as int);
+
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    milestone['icon'] as IconData,
+                    color: unlocked ? Colors.amber : Colors.white54,
+                    size: 28,
+                  ),
+                  Text(
+                    '${milestone['days']}d',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              );
+            }).toList(),
+          ),
+        ],
+      ),
+    );
+  }

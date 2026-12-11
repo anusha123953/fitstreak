@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "980022849135",
+    "project_id": "fitstreak-9141a",
+    "storage_bucket": "fitstreak-9141a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:980022849135:android:d6207040633553be3de79a",
+        "android_client_info": {
+          "package_name": "com.example.fitstreak"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAVVaYZC2yZnyae-1Ovwifl9KzV-Pu0EPs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

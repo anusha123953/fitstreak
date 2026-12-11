@@ -1,0 +1,15 @@
+.dart_tool/
+.packages
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+.vscode/
+*.log
+auth_check.txt
+auth_screen_check.txt
+firestore_check.txt
+main_check.txt
+main_code.txt
+workout_check.txt

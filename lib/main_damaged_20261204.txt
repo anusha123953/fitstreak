@@ -1,0 +1,23 @@
+import 'services/firestore_service.dart';
+Future<void> addWater() async {
+  final newWater = water + 250;
+
+  setState(() {
+    water = newWater;
+  });
+
+  final now = DateTime.now();
+  final date =
+      '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+
+  try {
+    await FirestoreService().saveDailyRecord(
+      date: date,
+      waterMl: newWater,
+    );
+
+    debugPrint('Water intake saved successfully!');
+  } catch (e) {
+    debugPrint('Failed to save water intake: $e');
+  }
+}

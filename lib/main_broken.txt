@@ -1,0 +1,127 @@
+class _WorkoutsPageState extends State<WorkoutsPage> {
+  final WorkoutService workoutService = WorkoutService();
+
+  final List<String> workouts = [
+    'Morning walk',
+    'Running',
+    'Push-ups',
+    'Cycling',
+    'Yoga',
+    'Strength training',
+    'Stretching',
+  ];
+
+  Set<String> completed = {};
+  bool loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    loadWorkouts();
+  }
+
+  Future<void> loadWorkouts() async {
+    try {
+      final saved =
+          await workoutService.getTodayCompletedWorkouts().first;
+
+      if (!mounted) return;
+
+      setState(() {
+        completed = saved.toSet();
+        loading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() => loading = false);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not load workouts: $e')),
+      );
+    }
+  }
+
+  Future<void> toggleWorkout(String workout) async {
+    final wasCompleted = completed.contains(workout);
+
+    setState(() {
+      if (wasCompleted) {
+        completed.remove(workout);
+      } else {
+        completed.add(workout);
+      }
+    });
+
+    try {
+      if (wasCompleted) {
+        await workoutService.undoWorkout(workout);
+      } else {
+        await workoutService.completeWorkout(workout);
+      }
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        if (wasCompleted) {
+          completed.add(workout);
+        } else {
+          completed.remove(workout);
+        }
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to save workout: $e')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (loading) {
+      return const Center(
+        child: CircularProgressIndicator(),
+      );
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        const Text(
+          'Your Workouts',
+          style: TextStyle(
+            fontSize: 26,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          '${completed.length}/${workouts.length} workouts completed today',
+        ),
+        const SizedBox(height: 20),
+        LinearProgressIndicator(
+          value: completed.length / workouts.length,
+          minHeight: 8,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        const SizedBox(height: 20),
+        ...workouts.map((workout) {
+          final isCompleted = completed.contains(workout);
+
+          return Card(
+            child: CheckboxListTile(
+              value: isCompleted,
+              title: Text(workout),
+              secondary: Icon(
+                isCompleted
+                    ? Icons.check_circle
+                    : Icons.fitness_center,
+              ),
+              onChanged: (_) => toggleWorkout(workout),
+            ),
+          );
+        }),
+      ],
+    );
+  }
+}
