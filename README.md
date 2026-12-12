@@ -1,120 +1,64 @@
-\# FitStreak – Smart Fitness \& Wellness Tracker
+# FitStreak – Smart Fitness & Wellness Tracker 💚
 
+FitStreak is a Flutter-based fitness and wellness application designed to help users build healthy habits, track daily activities, and maintain consistency in their fitness journey.
 
+## ✨ Features
 
-FitStreak is a Flutter-based fitness and wellness tracking application designed to help users build healthy habits, monitor daily activities, and maintain consistency in their fitness journey.
+- 🔐 Firebase Authentication
+- 🔑 Google Sign-In integration
+- ☁️ Cloud Firestore database
+- 📊 Fitness dashboard
+- 💧 Daily water intake tracking
+- 🏋️ Workout tracking and history
+- 🔥 Workout streak monitoring
+- 📈 Fitness progress monitoring
 
+## 🛠️ Tech Stack
 
+- Flutter
+- Dart
+- Firebase Authentication
+- Cloud Firestore
+- Google Sign-In
 
-\## Features
+## 📂 Project Setup
 
+1. Clone the repository:
 
+   ```bash
+   git clone https://github.com/anusha123953/fitstreak.git
+   ```
 
-\- User authentication using Firebase.
+2. Navigate to the project:
 
-\- Google Sign-In integration.
+   ```bash
+   cd fitstreak
+   ```
 
-\- Firebase Cloud Firestore integration.
+3. Install dependencies:
 
-\- Fitness dashboard.
+   ```bash
+   flutter pub get
+   ```
 
-\- Daily water intake tracking.
+4. Configure Firebase using FlutterFire CLI and your own Firebase project.
 
-\- Workout tracking.
+5. Run the application:
 
-\- Fitness progress monitoring.
+   ```bash
+   flutter run
+   ```
 
+## 🎯 Project Objective
 
+To encourage users to develop consistent fitness habits through a simple, user-friendly digital fitness tracking experience.
 
-\## Technologies Used
+## 👩‍💻 Developer
 
+Developed by Anusha Shetty
 
+GitHub: https://github.com/anusha123953
 
-\- Flutter
+---
 
-\- Dart
-
-\- Firebase Authentication
-
-\- Cloud Firestore
-
-\- Google Sign-In
-
-
-
-\## Getting Started
-
-
-
-\### Prerequisites
-
-
-
-\- Flutter SDK
-
-\- Dart SDK
-
-\- Android Studio or Visual Studio Code
-
-\- Firebase project
-
-
-
-\### Installation
-
-
-
-1\. Clone the repository:
-
-
-
-&#x20;  `git clone YOUR\_GITHUB\_REPOSITORY\_URL`
-
-
-
-2\. Navigate to the project folder:
-
-
-
-&#x20;  `cd fitstreak`
-
-
-
-3\. Install dependencies:
-
-
-
-&#x20;  `flutter pub get`
-
-
-
-4\. Run the application:
-
-
-
-&#x20;  `flutter run`
-
-
-
-\### Firebase Configuration
-
-
-
-Configure your Firebase project and generate the required `firebase\_options.dart` file using FlutterFire CLI before running the application.
-
-
-
-\## Project Purpose
-
-
-
-FitStreak aims to encourage users to develop consistent fitness habits through a simple and user-friendly application.
-
-
-
-\## Developer
-
-
-
-Developed as a Flutter application project.
-
+⭐ If you find this project interesting, consider giving it a star!
