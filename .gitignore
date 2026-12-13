@@ -13,3 +13,5 @@ firestore_check.txt
 main_check.txt
 main_code.txt
 workout_check.txt
+
+.firebase/
